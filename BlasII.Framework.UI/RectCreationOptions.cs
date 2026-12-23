@@ -19,6 +19,12 @@ public class RectCreationOptions
     /// <summary> Default: (0, 0) </summary>
     public Vector2 Position { get; init; } = Vector2.zero;
 
+    /// <summary> Default: (0, 0) </summary>
+    public Vector2 OffsetX { get; init; } = Vector2.zero;
+
+    /// <summary> Default: (0, 0) </summary>
+    public Vector2 OffsetY { get; init; } = Vector2.zero;
+
     /// <summary> Default: (100, 100) </summary>
     public Vector2 Size { get; init; } = new Vector2(100, 100);
 
