@@ -23,6 +23,9 @@ public class TextCreationOptions
     /// <summary> Default: 16.0 </summary>
     public float FontSize { get; init; } = 16f;
 
+    /// <summary> Default: Normal </summary>
+    public FontStyles FontStyle { get; init; } = FontStyles.Normal;
+
     /// <summary> Default: false </summary>
     public bool UseRichText { get; init; } = false;
 
