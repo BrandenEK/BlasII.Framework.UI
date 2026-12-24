@@ -19,6 +19,7 @@ public static class TextExtensions
             .SetContents(options.Contents)
             .SetFont(options.Font)
             .SetFontSize(options.FontSize)
+            .SetFontStyle(options.FontStyle)
             .SetUseRichText(options.UseRichText)
             .SetWordWrap(options.WordWrap)
             .SetOverflowMode(options.OverflowMode);
@@ -33,6 +34,7 @@ public static class TextExtensions
             Contents = text.text,
             Font = text.font,
             FontSize = text.fontSize,
+            FontStyle = text.fontStyle,
             UseRichText = text.richText,
             WordWrap = text.enableWordWrapping,
             OverflowMode = text.overflowMode,
@@ -73,6 +75,13 @@ public static class TextExtensions
     public static TextMeshProUGUI SetFontSize(this TextMeshProUGUI text, float fontSize)
     {
         text.fontSize = fontSize;
+        return text;
+    }
+
+    /// <summary> Updates the fontStyle property </summary>
+    public static TextMeshProUGUI SetFontStyle(this TextMeshProUGUI text, FontStyles fontStyle)
+    {
+        text.fontStyle = fontStyle;
         return text;
     }
 

@@ -16,12 +16,18 @@ public static class RectExtensions
         rect.name = options.Name;
         rect.SetParent(options.Parent, false);
 
-        return rect
-            .SetPivot(options.Pivot)
+        rect.SetPivot(options.Pivot)
             .SetPosition(options.Position)
             .SetSize(options.Size)
             .SetXRange(options.XRange)
             .SetYRange(options.YRange);
+
+        if (options.OffsetX != Vector2.zero)
+            rect.SetOffsetX(options.OffsetX);
+        if (options.OffsetY != Vector2.zero)
+            rect.SetOffsetY(options.OffsetY);
+
+        return rect;
     }
 
     internal static RectCreationOptions CopyOptions(this RectTransform rect)
@@ -34,6 +40,8 @@ public static class RectExtensions
             YRange = new Vector2(rect.anchorMin.y, rect.anchorMax.y),
             Pivot = rect.pivot,
             Position = rect.anchoredPosition,
+            OffsetX = new Vector2(rect.offsetMin.x, rect.offsetMax.x),
+            OffsetY = new Vector2(rect.offsetMin.y, rect.offsetMax.y),
             Size = rect.sizeDelta
         };
     }
@@ -81,6 +89,22 @@ public static class RectExtensions
     public static RectTransform ChangePosition(this RectTransform rect, Vector2 position)
     {
         rect.anchoredPosition += position;
+        return rect;
+    }
+
+    /// <summary> Updates the offset property </summary>
+    public static RectTransform SetOffsetX(this RectTransform rect, Vector2 offset)
+    {
+        rect.offsetMin = new Vector2(offset.x, rect.offsetMin.y);
+        rect.offsetMax = new Vector2(offset.y, rect.offsetMax.y);
+        return rect;
+    }
+
+    /// <summary> Updates the offset property </summary>
+    public static RectTransform SetOffsetY(this RectTransform rect, Vector2 offset)
+    {
+        rect.offsetMin = new Vector2(rect.offsetMin.x, offset.x);
+        rect.offsetMax = new Vector2(rect.offsetMax.x, offset.y);
         return rect;
     }
 
