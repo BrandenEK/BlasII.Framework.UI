@@ -1,5 +1,6 @@
 ﻿using Il2CppTMPro;
 using UnityEngine;
+using UnityEngine.TextCore;
 using UnityEngine.UI;
 
 namespace BlasII.Framework.UI;
@@ -51,6 +52,15 @@ public class FontStorage
     {
         Blasphemous = Object.FindObjectOfType<TextMeshProUGUI>()?.font;
         Arial = TMP_FontAsset.CreateFontAsset(Resources.GetBuiltinResource<Font>("Arial.ttf"));
+
+        FixFontUnderline(Blasphemous);
+    }
+
+    private void FixFontUnderline(TMP_FontAsset font)
+    {
+        FaceInfo info = font.faceInfo.MemberwiseClone().Cast<FaceInfo>();
+        info.underlineOffset = -1.8f;
+        font.faceInfo = info;
     }
 }
 
