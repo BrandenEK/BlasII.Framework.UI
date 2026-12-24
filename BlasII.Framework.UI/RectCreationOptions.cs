@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace BlasII.Framework.UI;
 
@@ -16,6 +17,12 @@ public class RectCreationOptions
     /// <summary> Default: (0.5, 0.5) </summary>
     public Vector2 Pivot { get; init; } = new Vector2(0.5f, 0.5f);
 
+    /// <summary> Default: (0.5, 0.5) </summary>
+    public Vector2 AnchorX { get; init; } = new Vector2(0.5f, 0.5f);
+
+    /// <summary> Default: (0.5, 0.5) </summary>
+    public Vector2 AnchorY { get; init; } = new Vector2(0.5f, 0.5f);
+
     /// <summary> Default: (0, 0) </summary>
     public Vector2 Position { get; init; } = Vector2.zero;
 
@@ -29,8 +36,18 @@ public class RectCreationOptions
     public Vector2 Size { get; init; } = new Vector2(100, 100);
 
     /// <summary> Default: (0.5, 0.5) </summary>
-    public Vector2 XRange { get; init; } = new Vector2(0.5f, 0.5f);
+    [Obsolete("Use AnchorX instead")]
+    public Vector2 XRange
+    {
+        get => AnchorX;
+        init => AnchorX = value;
+    }
 
     /// <summary> Default: (0.5, 0.5) </summary>
-    public Vector2 YRange { get; init; } = new Vector2(0.5f, 0.5f);
+    [Obsolete("Use AnchorY instead")]
+    public Vector2 YRange
+    {
+        get => AnchorY;
+        init => AnchorY = value;
+    }
 }
