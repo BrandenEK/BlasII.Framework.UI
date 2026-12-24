@@ -1,4 +1,5 @@
 ﻿using Il2CppTMPro;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,21 +49,6 @@ public static class RectExtensions
 
     // Modification
 
-    /// <summary> Updates the sizeDelta property </summary>
-    public static RectTransform SetSize(this RectTransform rect, float width, float height) =>
-        rect.SetSize(new Vector2(width, height));
-
-    /// <summary> Updates the sizeDelta property </summary>
-    public static RectTransform SetSize(this RectTransform rect, Vector2 size)
-    {
-        rect.sizeDelta = size;
-        return rect;
-    }
-
-    /// <summary> Updates the pivot property </summary>
-    public static RectTransform SetPivot(this RectTransform rect, float x, float y) =>
-        rect.SetPivot(new Vector2(x, y));
-
     /// <summary> Updates the pivot property </summary>
     public static RectTransform SetPivot(this RectTransform rect, Vector2 pivot)
     {
@@ -71,19 +57,11 @@ public static class RectExtensions
     }
 
     /// <summary> Updates the anchoredPosition property </summary>
-    public static RectTransform SetPosition(this RectTransform rect, float x, float y) =>
-        rect.SetPosition(new Vector2(x, y));
-
-    /// <summary> Updates the anchoredPosition property </summary>
     public static RectTransform SetPosition(this RectTransform rect, Vector2 position)
     {
         rect.anchoredPosition = position;
         return rect;
     }
-
-    /// <summary> Modifies the anchoredPosition property </summary>
-    public static RectTransform ChangePosition(this RectTransform rect, float x, float y) =>
-        rect.ChangePosition(new Vector2(x, y));
 
     /// <summary> Modifies the anchoredPosition property </summary>
     public static RectTransform ChangePosition(this RectTransform rect, Vector2 position)
@@ -109,10 +87,6 @@ public static class RectExtensions
     }
 
     /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
-    public static RectTransform SetXRange(this RectTransform rect, float min, float max) =>
-        rect.SetXRange(new Vector2(min, max));
-
-    /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
     public static RectTransform SetXRange(this RectTransform rect, Vector2 range)
     {
         rect.anchorMin = new Vector2(range.x, rect.anchorMin.y);
@@ -121,14 +95,17 @@ public static class RectExtensions
     }
 
     /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
-    public static RectTransform SetYRange(this RectTransform rect, float min, float max) =>
-        rect.SetYRange(new Vector2(min, max));
-
-    /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
     public static RectTransform SetYRange(this RectTransform rect, Vector2 range)
     {
         rect.anchorMin = new Vector2(rect.anchorMin.x, range.x);
         rect.anchorMax = new Vector2(rect.anchorMax.x, range.y);
+        return rect;
+    }
+
+    /// <summary> Updates the sizeDelta property </summary>
+    public static RectTransform SetSize(this RectTransform rect, Vector2 size)
+    {
+        rect.sizeDelta = size;
         return rect;
     }
 
@@ -159,4 +136,36 @@ public static class RectExtensions
     /// Adds a TextMeshProUGUI component with default options
     /// </summary>
     public static TextMeshProUGUI AddText(this RectTransform rect) => rect.AddText(new TextCreationOptions());
+
+    // Obsolete
+
+    /// <summary> Updates the sizeDelta property </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform SetSize(this RectTransform rect, float width, float height) =>
+        rect.SetSize(new Vector2(width, height));
+
+    /// <summary> Updates the pivot property </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform SetPivot(this RectTransform rect, float x, float y) =>
+        rect.SetPivot(new Vector2(x, y));
+
+    /// <summary> Updates the anchoredPosition property </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform SetPosition(this RectTransform rect, float x, float y) =>
+        rect.SetPosition(new Vector2(x, y));
+
+    /// <summary> Modifies the anchoredPosition property </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform ChangePosition(this RectTransform rect, float x, float y) =>
+        rect.ChangePosition(new Vector2(x, y));
+
+    /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform SetXRange(this RectTransform rect, float min, float max) =>
+        rect.SetXRange(new Vector2(min, max));
+
+    /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
+    [Obsolete("Pass in a vector instead")]
+    public static RectTransform SetYRange(this RectTransform rect, float min, float max) =>
+        rect.SetYRange(new Vector2(min, max));
 }
