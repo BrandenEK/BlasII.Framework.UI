@@ -123,7 +123,7 @@ public static class TextExtensions
         }).AddText(text.CopyOptions());
 
         // Update old shadow text
-        text.rectTransform.ChangePosition(0, -2);
+        text.rectTransform.ChangePosition(new Vector2(0, -2));
         text.SetColor(new Color(0.004f, 0.008f, 0.008f));
 
         // Add pixel text component

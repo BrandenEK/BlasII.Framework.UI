@@ -18,10 +18,10 @@ public static class RectExtensions
         rect.SetParent(options.Parent, false);
 
         rect.SetPivot(options.Pivot)
+            .SetAnchorX(options.AnchorX)
+            .SetAnchorY(options.AnchorY)
             .SetPosition(options.Position)
-            .SetSize(options.Size)
-            .SetXRange(options.XRange)
-            .SetYRange(options.YRange);
+            .SetSize(options.Size);
 
         if (options.OffsetX != Vector2.zero)
             rect.SetOffsetX(options.OffsetX);
@@ -37,13 +37,12 @@ public static class RectExtensions
         {
             Name = rect.name,
             Parent = rect.parent,
-            XRange = new Vector2(rect.anchorMin.x, rect.anchorMax.x),
-            YRange = new Vector2(rect.anchorMin.y, rect.anchorMax.y),
             Pivot = rect.pivot,
+            AnchorX = new Vector2(rect.anchorMin.x, rect.anchorMax.x),
+            AnchorY = new Vector2(rect.anchorMin.y, rect.anchorMax.y),
             Position = rect.anchoredPosition,
-            OffsetX = new Vector2(rect.offsetMin.x, rect.offsetMax.x),
-            OffsetY = new Vector2(rect.offsetMin.y, rect.offsetMax.y),
-            Size = rect.sizeDelta
+            Size = rect.sizeDelta,
+            // Don't copy the offset properties
         };
     }
 
@@ -53,6 +52,22 @@ public static class RectExtensions
     public static RectTransform SetPivot(this RectTransform rect, Vector2 pivot)
     {
         rect.pivot = pivot;
+        return rect;
+    }
+
+    /// <summary> Updates the anchor properties </summary>
+    public static RectTransform SetAnchorX(this RectTransform rect, Vector2 anchor)
+    {
+        rect.anchorMin = new Vector2(anchor.x, rect.anchorMin.y);
+        rect.anchorMax = new Vector2(anchor.y, rect.anchorMax.y);
+        return rect;
+    }
+
+    /// <summary> Updates the anchor properties </summary>
+    public static RectTransform SetAnchorY(this RectTransform rect, Vector2 anchor)
+    {
+        rect.anchorMin = new Vector2(rect.anchorMin.x, anchor.x);
+        rect.anchorMax = new Vector2(rect.anchorMax.x, anchor.y);
         return rect;
     }
 
@@ -70,7 +85,7 @@ public static class RectExtensions
         return rect;
     }
 
-    /// <summary> Updates the offset property </summary>
+    /// <summary> Updates the offset properties </summary>
     public static RectTransform SetOffsetX(this RectTransform rect, Vector2 offset)
     {
         rect.offsetMin = new Vector2(offset.x, rect.offsetMin.y);
@@ -78,27 +93,11 @@ public static class RectExtensions
         return rect;
     }
 
-    /// <summary> Updates the offset property </summary>
+    /// <summary> Updates the offset properties </summary>
     public static RectTransform SetOffsetY(this RectTransform rect, Vector2 offset)
     {
         rect.offsetMin = new Vector2(rect.offsetMin.x, offset.x);
         rect.offsetMax = new Vector2(rect.offsetMax.x, offset.y);
-        return rect;
-    }
-
-    /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
-    public static RectTransform SetXRange(this RectTransform rect, Vector2 range)
-    {
-        rect.anchorMin = new Vector2(range.x, rect.anchorMin.y);
-        rect.anchorMax = new Vector2(range.y, rect.anchorMax.y);
-        return rect;
-    }
-
-    /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
-    public static RectTransform SetYRange(this RectTransform rect, Vector2 range)
-    {
-        rect.anchorMin = new Vector2(rect.anchorMin.x, range.x);
-        rect.anchorMax = new Vector2(rect.anchorMax.x, range.y);
         return rect;
     }
 
@@ -160,12 +159,30 @@ public static class RectExtensions
         rect.ChangePosition(new Vector2(x, y));
 
     /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
-    [Obsolete("Pass in a vector instead")]
+    [Obsolete("Use SetAnchorX instead")]
     public static RectTransform SetXRange(this RectTransform rect, float min, float max) =>
         rect.SetXRange(new Vector2(min, max));
 
     /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
-    [Obsolete("Pass in a vector instead")]
+    [Obsolete("Use SetAnchorY instead")]
     public static RectTransform SetYRange(this RectTransform rect, float min, float max) =>
         rect.SetYRange(new Vector2(min, max));
+
+    /// <summary> Updates the anchorMin.x and anchorMax.x properties </summary>
+    [Obsolete("Use SetAnchorX instead")]
+    public static RectTransform SetXRange(this RectTransform rect, Vector2 range)
+    {
+        rect.anchorMin = new Vector2(range.x, rect.anchorMin.y);
+        rect.anchorMax = new Vector2(range.y, rect.anchorMax.y);
+        return rect;
+    }
+
+    /// <summary> Updates the anchorMin.y and anchorMax.y properties </summary>
+    [Obsolete("Use SetAnchorY instead")]
+    public static RectTransform SetYRange(this RectTransform rect, Vector2 range)
+    {
+        rect.anchorMin = new Vector2(rect.anchorMin.x, range.x);
+        rect.anchorMax = new Vector2(rect.anchorMax.x, range.y);
+        return rect;
+    }
 }
