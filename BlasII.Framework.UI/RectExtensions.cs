@@ -16,14 +16,18 @@ public static class RectExtensions
         rect.name = options.Name;
         rect.SetParent(options.Parent, false);
 
-        return rect
-            .SetPivot(options.Pivot)
+        rect.SetPivot(options.Pivot)
             .SetPosition(options.Position)
-            .SetOffsetX(options.OffsetX)
-            .SetOffsetY(options.OffsetY)
             .SetSize(options.Size)
             .SetXRange(options.XRange)
             .SetYRange(options.YRange);
+
+        if (options.OffsetX != Vector2.zero)
+            rect.SetOffsetX(options.OffsetX);
+        if (options.OffsetY != Vector2.zero)
+            rect.SetOffsetY(options.OffsetY);
+
+        return rect;
     }
 
     internal static RectCreationOptions CopyOptions(this RectTransform rect)
