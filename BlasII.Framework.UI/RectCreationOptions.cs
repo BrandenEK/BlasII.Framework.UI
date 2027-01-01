@@ -29,11 +29,11 @@ public class RectCreationOptions
     /// <summary> Default: (100, 100) </summary>
     public Vector2 Size { get; init; } = new Vector2(100, 100);
 
-    /// <summary> Default: (0, 0) </summary>
-    public Vector2 OffsetX { get; init; } = Vector2.zero;
+    /// <summary> Default: Nothing </summary>
+    public Vector2? OffsetX { get; init; } = null;
 
-    /// <summary> Default: (0, 0) </summary>
-    public Vector2 OffsetY { get; init; } = Vector2.zero;
+    /// <summary> Default: Nothing </summary>
+    public Vector2? OffsetY { get; init; } = null;
 
     /// <summary> Default: (0.5, 0.5) </summary>
     [Obsolete("Use AnchorX instead")]
