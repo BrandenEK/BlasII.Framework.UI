@@ -23,10 +23,10 @@ public static class RectExtensions
             .SetPosition(options.Position)
             .SetSize(options.Size);
 
-        if (options.OffsetX != Vector2.zero)
-            rect.SetOffsetX(options.OffsetX);
-        if (options.OffsetY != Vector2.zero)
-            rect.SetOffsetY(options.OffsetY);
+        if (options.OffsetX.HasValue)
+            rect.SetOffsetX(options.OffsetX.Value);
+        if (options.OffsetY.HasValue)
+            rect.SetOffsetY(options.OffsetY.Value);
 
         return rect;
     }
